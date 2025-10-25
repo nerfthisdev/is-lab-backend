@@ -1,5 +1,7 @@
 package com.nerfthisdev.islabbackend.repo
 
+import com.nerfthisdev.islabbackend.model.Organization
+import com.nerfthisdev.islabbackend.model.Person
 import com.nerfthisdev.islabbackend.model.Worker
 import com.nerfthisdev.islabbackend.model.enums.Status
 import org.springframework.data.domain.Page
@@ -26,3 +28,6 @@ interface WorkerRepository : JpaRepository<Worker, Long> {
 
 }
 
+interface OrganizationRepository : JpaRepository<Organization, Long>
+
+interface PersonRepository : JpaRepository<Person, Long>
