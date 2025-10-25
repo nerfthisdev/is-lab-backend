@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.RequestMapping
 
 @RestController
 @RequestMapping("/api/workers")
-class Worker {
+class WorkerController {
+
 
 }

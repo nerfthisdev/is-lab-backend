@@ -22,4 +22,7 @@ interface WorkerRepository : JpaRepository<Worker, Long> {
         having count(w) = 1
     """)
     fun findUniqueStatuses(): Set<Status>
+
+
 }
+

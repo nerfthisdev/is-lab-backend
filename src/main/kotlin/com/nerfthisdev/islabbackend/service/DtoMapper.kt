@@ -6,6 +6,7 @@ import com.nerfthisdev.islabbackend.dto.LocationDto
 import com.nerfthisdev.islabbackend.dto.OrganizationDto
 import com.nerfthisdev.islabbackend.dto.PersonDto
 import com.nerfthisdev.islabbackend.dto.WorkerCreateDto
+import com.nerfthisdev.islabbackend.dto.WorkerResponseDto
 import com.nerfthisdev.islabbackend.model.Address
 import com.nerfthisdev.islabbackend.model.Coordinates
 import com.nerfthisdev.islabbackend.model.Location
@@ -73,4 +74,65 @@ class DtoMapper {
             height = height,
             nationality = nationality,
         )
+
+
+    fun toResponseDto(worker: Worker): WorkerResponseDto =
+        WorkerResponseDto(
+            id = worker.id ?: error("Worker.id is null before saving"),
+            name = worker.name,
+            creationDate = worker.creationDate
+                ?: error("creationDate must be set before mapping to response"),
+            salary = worker.salary,
+            rating = worker.rating,
+            position = worker.position,
+            status = worker.status,
+            coordinates = worker.coordinates.toDto(),
+            organization = worker.organization?.toDto(),
+            person = worker.person.toDto()
+        )
+
+    private fun Coordinates.toDto(): CoordinatesDto =
+        CoordinatesDto(
+            id = this.id,
+            x = this.x,
+            y = this.y
+        )
+
+    private fun Location.toDto(): LocationDto =
+        LocationDto(
+            id = this.id,
+            x = this.x,
+            y = this.y,
+            z = this.z,
+            name = this.name
+        )
+
+    private fun Address.toDto(): AddressDto =
+        AddressDto(
+            id = this.id,
+            street = this.street,
+            town = this.town?.toDto()
+        )
+
+    private fun Organization.toDto(): OrganizationDto =
+        OrganizationDto(
+            id = this.id,
+            officialAddress = this.officialAddress?.toDto(),
+            annualTurnover = this.annualTurnover,
+            employeesCount = this.employeeCount,     // DTO имя employeesCount
+            fullName = this.fullName,
+            type = this.organizationType,
+            postalAddress = this.postalAddress.toDto()
+        )
+
+    private fun Person.toDto(): PersonDto =
+        PersonDto(
+            id = this.id,
+            eyeColor = this.eyeColor,
+            hairColor = this.hairColor,
+            location = this.location?.toDto(),
+            height = this.height,
+            nationality = this.nationality
+        )
+
 }
