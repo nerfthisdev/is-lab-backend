@@ -23,11 +23,11 @@ import org.hibernate.annotations.Check
 class Organization(
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    val id: Long,
+    val id: Long? = null,
 
     @ManyToOne(optional = true, cascade = [CascadeType.ALL])
     @JoinColumn(name = "official_address_id")
-    var officialAddress: Address,
+    var officialAddress: Address? = null,
 
     @Column(name = "annual_turnover")
     @field:Min(1)

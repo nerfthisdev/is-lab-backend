@@ -2,7 +2,6 @@ package com.nerfthisdev.islabbackend.model
 
 import jakarta.persistence.CascadeType
 import jakarta.persistence.Entity
-import jakarta.persistence.FetchType
 import jakarta.persistence.GeneratedValue
 import jakarta.persistence.GenerationType
 import jakarta.persistence.Id
@@ -19,7 +18,7 @@ class Address(
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    val id: Long,
+    val id: Long? = null,
 
     @field:NotNull
     @field:NotBlank
@@ -28,6 +27,6 @@ class Address(
 
     @ManyToOne(optional = true, cascade = [CascadeType.ALL])
     @JoinColumn(name = "town_id")
-    var town: Location,
+    var town: Location? = null,
 
     )

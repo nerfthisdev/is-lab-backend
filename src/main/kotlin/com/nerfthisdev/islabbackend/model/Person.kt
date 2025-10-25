@@ -13,14 +13,14 @@ import jakarta.persistence.JoinColumn
 import jakarta.persistence.ManyToOne
 import jakarta.persistence.Table
 import jakarta.validation.constraints.Min
-import org.jetbrains.annotations.NotNull
+import jakarta.validation.constraints.NotNull
 
 @Entity
 @Table(name = "person")
 class Person(
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    val id: Long,
+    val id: Long? = null,
 
     @Enumerated(EnumType.STRING)
     var eyeColor: Color,
@@ -31,7 +31,7 @@ class Person(
 
     @ManyToOne(optional = true, cascade = [CascadeType.ALL])
     @JoinColumn(name = "location_id")
-    var location: Location,
+    var location: Location? = null,
 
     @field:Min(1)
     var height: Int,

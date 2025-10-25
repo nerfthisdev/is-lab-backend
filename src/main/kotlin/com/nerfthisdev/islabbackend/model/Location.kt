@@ -13,7 +13,7 @@ class Location(
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    val id: Long,
+    val id: Long? = null,
 
     var x: Double,
     var y: Long,

@@ -14,7 +14,7 @@ class Coordinates(
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    val id: Long,
+    val id: Long? = null,
 
     @field:Max(227)
     var x: Long,

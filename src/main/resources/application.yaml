@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: is-lab-1
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/studs
+    username: ${PGUSER}
+    password: ${PGPASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        create_empty_composites:
+          enabled: true
+
+server:
+  port: ${PORT}
