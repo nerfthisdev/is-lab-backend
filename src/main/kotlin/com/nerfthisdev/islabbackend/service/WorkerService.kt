@@ -3,6 +3,7 @@ package com.nerfthisdev.islabbackend.service
 import com.nerfthisdev.islabbackend.dto.WorkerPatchDto
 import com.nerfthisdev.islabbackend.dto.WorkerResponseDto
 import com.nerfthisdev.islabbackend.model.Worker
+import com.nerfthisdev.islabbackend.model.enums.Status
 import com.nerfthisdev.islabbackend.repo.OrganizationRepository
 import com.nerfthisdev.islabbackend.repo.PersonRepository
 import com.nerfthisdev.islabbackend.repo.WorkerRepository
@@ -33,6 +34,7 @@ class WorkerService(
         return mapper.toResponseDto(find(id))
     }
 
+    @Transactional
     fun delete(id: Long) {
         repo.deleteById(id)
     }
@@ -76,10 +78,23 @@ class WorkerService(
         return mapper.toResponseDto(saved)
     }
 
+    @Transactional
+    fun hire(id: Long): WorkerResponseDto {
+        val worker = find(id)
+        worker.status = Status.HIRED
+        return mapper.toResponseDto(worker)
+    }
+
+    @Transactional
+    fun fire(id: Long): WorkerResponseDto {
+        val worker = find(id)
+        worker.status = Status.FIRED
+        return mapper.toResponseDto(worker)
+    }
+
     private fun find(id: Long): Worker =
         repo.findById(id).orElse(null)
             ?: throw EntityNotFoundException("Worker $id not found")
-
 
 
 }

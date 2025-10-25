@@ -19,7 +19,7 @@ import org.hibernate.annotations.Check
 
 @Entity
 @Table(name = "organization")
-@Check(constraints = "annual_turnover > 0 AND employees_count > 0")
+@Check(constraints = "annual_turnover > 0 AND employee_count > 0")
 class Organization(
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

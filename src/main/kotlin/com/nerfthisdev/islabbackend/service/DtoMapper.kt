@@ -189,7 +189,7 @@ class DtoMapper {
             id = this.id,
             officialAddress = this.officialAddress?.toDto(),
             annualTurnover = this.annualTurnover,
-            employeesCount = this.employeeCount,     // DTO имя employeesCount
+            employeesCount = this.employeeCount,
             fullName = this.fullName,
             type = this.organizationType,
             postalAddress = this.postalAddress.toDto()

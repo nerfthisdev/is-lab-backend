@@ -13,17 +13,14 @@ data class WorkerPatchDto(
     val position: Position? = null,
     val status: Status? = null,
 
-    // простое частичное обновление координат
     val coordinates: CoordinatesPatchDto? = null,
 
-    // --- ВАЖНО: ЛИБО id, ЛИБО payload ---
     val organizationId: Long? = null,
     val organization: OrganizationUpsertDto? = null,
 
     val personId: Long? = null,
     val person: PersonUpsertDto? = null,
 ) {
-    // валидация "ровно одно из двух" (или ни одного — тогда не меняем)
     @AssertTrue(message = "Provide either organizationId or organization (but not both)")
     fun isOrgChoiceValid(): Boolean =
         !(organizationId != null && organization != null)
