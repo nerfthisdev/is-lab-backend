@@ -2,9 +2,11 @@ package com.nerfthisdev.islabbackend
 
 import org.junit.jupiter.api.Test
 import org.springframework.boot.test.context.SpringBootTest
+import org.springframework.test.context.ActiveProfiles
 
 @SpringBootTest
-class IslabBackendApplicationTests {
+@ActiveProfiles("test")
+class IslabBackendApplicationTests () {
 
     @Test
     fun contextLoads() {
